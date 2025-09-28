@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - Lukiaa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FAFAFA;
+            color: #2B2B2B;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 60px;
+            background: linear-gradient(135deg, #7A5FFF, #FF5C8A);
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: #7A5FFF;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #FF5C8A;
+        }
+
+        .back-link::before {
+            content: "←";
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .delete-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #D0E2FF;
+        }
+
+        .warning-icon {
+            width: 80px;
+            height: 80px;
+            background: #F87171;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+
+        h1 {
+            color: #2B2B2B;
+            font-size: 28px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .warning-text {
+            background: #FEF2F2;
+            border: 1px solid #F87171;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: #DC2626;
+        }
+
+        .warning-text h3 {
+            color: #DC2626;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .warning-text ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .warning-text li {
+            margin-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2B2B2B;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #D0E2FF;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            background: #FAFAFA;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #7A5FFF;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 4px;
+            transform: scale(1.2);
+            accent-color: #7A5FFF;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+            color: #2B2B2B;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            flex-direction: column;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-danger {
+            background: #F87171;
+            color: white;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #EF4444;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger:disabled {
+            background: #6C6C6C;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #D0E2FF;
+            color: #2B2B2B;
+        }
+
+        .btn-secondary:hover {
+            background: #B8D4FF;
+            transform: translateY(-2px);
+        }
+
+        .status-message {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status-message.success {
+            background: #F0FDF4;
+            color: #166534;
+            border: 1px solid #4ADE80;
+        }
+
+        .status-message.error {
+            background: #FEF2F2;
+            color: #DC2626;
+            border: 1px solid #F87171;
+        }
+
+        .status-message.loading {
+            background: #F0F8FF;
+            color: #1E40AF;
+            border: 1px solid #7A5FFF;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #D0E2FF;
+            border-top: 2px solid #7A5FFF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .api-config {
+            background: #F8F9FA;
+            border: 1px solid #D0E2FF;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .api-config h3 {
+            color: #2B2B2B;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .api-config input {
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .delete-section {
+                padding: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-placeholder">Lukiaa</div>
+        </div>
+
+        <a href="index.html" class="back-link">Back to Home</a>
+
+        <div class="delete-section">
+            <div class="warning-icon">⚠️</div>
+            <h1>Delete Your Account</h1>
+
+            <div id="statusMessage" class="status-message"></div>
+
+            <div class="warning-text">
+                <h3>⚠️ This action cannot be undone!</h3>
+                <p>Deleting your account will permanently remove:</p>
+                <ul>
+                    <li>Your profile and physical appearance data</li>
+                    <li>All your outfit preferences and history</li>
+                    <li>Saved outfits and recommendations</li>
+                    <li>Account settings and preferences</li>
+                    <li>All associated data from our servers</li>
+                </ul>
+                <p><strong>This action is irreversible and cannot be undone.</strong></p>
+            </div>
+
+
+
+            <form id="deleteForm">
+                <div class="form-group">
+                    <label for="email">Confirm Your Email Address:</label>
+                    <input type="email" id="email" required placeholder="Enter your registered email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Enter Your Password:</label>
+                    <input type="password" id="password" required placeholder="Enter your account password">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confirmDelete" required>
+                    <label for="confirmDelete">
+                        I understand that this action is permanent and cannot be undone. I want to permanently delete my Lukiaa account and all associated data.
+                    </label>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-danger" id="deleteButton" disabled>
+                        Delete My Account Permanently
+                    </button>
+                    <a href="index.html" class="btn btn-secondary">Cancel & Keep My Account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Enable/disable delete button based on checkbox
+        const confirmCheckbox = document.getElementById('confirmDelete');
+        const deleteButton = document.getElementById('deleteButton');
+        const statusMessage = document.getElementById('statusMessage');
+
+        confirmCheckbox.addEventListener('change', function() {
+            deleteButton.disabled = !this.checked;
+        });
+
+        // Handle form submission
+        document.getElementById('deleteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // TODO: Replace with your actual API URL
+            const apiUrl = 'https://api.lukiaa.in/v1/users/delete';
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Validate inputs
+            if (!email || !password) {
+                showMessage('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (!confirmCheckbox.checked) {
+                showMessage('Please confirm that you want to delete your account', 'error');
+                return;
+            }
+
+            // Show loading state
+            deleteButton.disabled = true;
+            showMessage('Processing account deletion...', 'loading');
+
+            try {
+                // Prepare the request data
+                const requestData = {
+                    email: email,
+                    password: password,
+                    confirmDelete: true,
+                    timestamp: new Date().toISOString()
+                };
+
+                // Make the API call
+                const response = await fetch(apiUrl, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Success
+                    showMessage('Account deleted successfully. You will be redirected shortly.', 'success');
+                    
+                    // Clear form
+                    document.getElementById('deleteForm').reset();
+                    confirmCheckbox.checked = false;
+                    deleteButton.disabled = true;
+                    
+                    // Redirect after a delay
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 3000);
+                    
+                } else {
+                    // API returned an error
+                    const errorMessage = result.message || result.error || 'Account deletion failed. Please try again.';
+                    showMessage(errorMessage, 'error');
+                    deleteButton.disabled = false;
+                }
+
+            } catch (error) {
+                console.error('Account deletion error:', error);
+                
+                // Handle different types of errors
+                let errorMessage = 'An error occurred while deleting your account. ';
+                
+                if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    errorMessage += 'Please check your internet connection.';
+                } else {
+                    errorMessage += 'Please try again later or contact support.';
+                }
+                
+                showMessage(errorMessage, 'error');
+                deleteButton.disabled = false;
+            }
+        });
+
+        // Show status messages
+        function showMessage(message, type) {
+            statusMessage.style.display = 'block';
+            statusMessage.className = `status-message ${type}`;
+            
+            if (type === 'loading') {
+                statusMessage.innerHTML = `<span class="loading-spinner"></span>${message}`;
+            } else {
+                statusMessage.innerHTML = message;
+            }
+            
+            // Auto-hide success and error messages after 5 seconds
+            if (type === 'success' || type === 'error') {
+                setTimeout(() => {
+                    statusMessage.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Validate API URL format
+        document.getElementById('apiUrl').addEventListener('blur', function() {
+            const url = this.value.trim();
+            if (url && !isValidUrl(url)) {
+                showMessage('Please enter a valid API URL (e.g., https://your-api-domain.com/api/users/delete)', 'error');
+            }
+        });
+
+        function isValidUrl(string) {
+            try {
+                const url = new URL(string);
+                return url.protocol === 'http:' || url.protocol === 'https:';
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Add confirmation dialog for extra safety
+        window.addEventListener('beforeunload', function(e) {
+            if (document.getElementById('email').value || document.getElementById('password').value) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
